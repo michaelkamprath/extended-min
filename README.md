@@ -103,15 +103,15 @@ To install, run the matching command from the repository root. It links the edit
 Sublime Text (macOS; Linux uses `~/.config/sublime-text/Packages`):
 
 ```bash
-ln -s "$PWD/editors/sublime-text/ExtendedMin" \
+ln -sfn "$PWD/editors/sublime-text/ExtendedMin" \
   "$HOME/Library/Application Support/Sublime Text/Packages/ExtendedMin"
 ```
 
 Visual Studio Code (macOS and Linux), then reload VS Code:
 
 ```bash
-ln -s "$PWD/editors/vscode/extended-min" \
-  "$HOME/.vscode/extensions/michaelkamprath.extended-min-0.1.0"
+ln -sfn "$PWD/editors/vscode/extended-min" \
+  "$HOME/.vscode/extensions/michaelkamprath.extended-min-0.2.0"
 ```
 
 Windows commands, uninstalling, and color customization are covered in [the Sublime Text README](./editors/sublime-text/README.md) and [the VS Code README](./editors/vscode/README.md).

@@ -17,7 +17,7 @@ Run these commands from the repository root. Each one links the extension into V
 macOS and Linux:
 
 ```bash
-ln -s "$PWD/editors/vscode/extended-min" \
+ln -sfn "$PWD/editors/vscode/extended-min" \
   "$HOME/.vscode/extensions/michaelkamprath.extended-min-0.2.0"
 ```
 

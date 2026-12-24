@@ -17,14 +17,14 @@ Run these commands from the repository root. Each one links the package into Sub
 macOS:
 
 ```bash
-ln -s "$PWD/editors/sublime-text/ExtendedMin" \
+ln -sfn "$PWD/editors/sublime-text/ExtendedMin" \
   "$HOME/Library/Application Support/Sublime Text/Packages/ExtendedMin"
 ```
 
 Linux:
 
 ```bash
-ln -s "$PWD/editors/sublime-text/ExtendedMin" \
+ln -sfn "$PWD/editors/sublime-text/ExtendedMin" \
   "$HOME/.config/sublime-text/Packages/ExtendedMin"
 ```
 
