@@ -11,6 +11,9 @@
       "include": "#comments"
     },
     {
+      "include": "#asm-block"
+    },
+    {
       "include": "#use-import"
     },
     {
@@ -41,6 +44,68 @@
           "name": "punctuation.definition.comment.xmin"
         }
       }
+    },
+    "asm-block": {
+      "begin": "^(asm)(?=\\s*(?:#|$))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.asm.xmin"
+        }
+      },
+      "end": "^\\s*(:)((?:[0-9A-Fa-f]{2}))((?:[0-9A-Fa-f]{2}){2})(01)((?:[0-9A-Fa-f]{2})*)((?:[0-9A-Fa-f]{2}))(?=\\s*(?:#|$))",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.asm-record.xmin"
+        },
+        "2": {
+          "name": "constant.numeric.asm.count.xmin"
+        },
+        "3": {
+          "name": "constant.numeric.asm.address.xmin"
+        },
+        "4": {
+          "name": "constant.numeric.asm.type.xmin"
+        },
+        "5": {
+          "name": "constant.numeric.asm.data.xmin"
+        },
+        "6": {
+          "name": "constant.numeric.asm.checksum.xmin"
+        }
+      },
+      "name": "meta.asm.xmin",
+      "patterns": [
+        {
+          "match": "^\\s*(:)((?:[0-9A-Fa-f]{2}))((?:[0-9A-Fa-f]{2}){2})(00)((?:[0-9A-Fa-f]{2})*)((?:[0-9A-Fa-f]{2}))(?=\\s*(?:#|$))",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.asm-record.xmin"
+            },
+            "2": {
+              "name": "constant.numeric.asm.count.xmin"
+            },
+            "3": {
+              "name": "constant.numeric.asm.address.xmin"
+            },
+            "4": {
+              "name": "constant.numeric.asm.type.xmin"
+            },
+            "5": {
+              "name": "constant.numeric.asm.data.xmin"
+            },
+            "6": {
+              "name": "constant.numeric.asm.checksum.xmin"
+            }
+          }
+        },
+        {
+          "include": "#comments"
+        },
+        {
+          "match": "[^\\s#]+",
+          "name": "invalid.illegal.asm-record.xmin"
+        }
+      ]
     },
     "use-import": {
       "match": "^\\s*(use)\\b",

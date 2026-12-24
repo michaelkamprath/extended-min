@@ -5,6 +5,22 @@ use "timerlib.min"
 #   ^^^^^^^^^^^^^^ string.quoted.double.xmin
 #                ^ punctuation.definition.string.end.xmin
 
+asm
+# <- keyword.other.asm.xmin
+:0100FF000000
+# <- punctuation.definition.asm-record.xmin
+#^^ constant.numeric.asm.count.xmin
+#  ^^^^ constant.numeric.asm.address.xmin
+#      ^^ constant.numeric.asm.type.xmin
+#        ^^ constant.numeric.asm.data.xmin
+#          ^^ constant.numeric.asm.checksum.xmin
+:03ed8000g45a6959
+#^^^^^^^^^^^^^^^^ invalid.illegal.asm-record.xmin
+:00000001FF
+#      ^^ meta.asm.xmin constant.numeric.asm.type.xmin
+asmv = 7
+# <- variable.other.xmin - keyword
+
 int Limit := 300
 # <- storage.type.xmin
 #   ^^^^^ variable.other.constant.xmin
@@ -40,7 +56,7 @@ def bump(long &x, int n):
 #            ^ punctuation.section.arguments.end.xmin
 
 char msg = "HI\n" _ char(65)
-#              ^^ constant.character.escape.xmin
+#             ^^ constant.character.escape.xmin
 #                 ^ keyword.operator.concatenation.xmin
 char raw = $(0x01, 0x02)
 #          ^ storage.type.string.xmin
@@ -61,7 +77,7 @@ while (len(msg) > 0) and not 0:
 # ^^ keyword.control.conditional.if.xmin
 #      ^^ keyword.operator.bitwise.xmin
 #           ^^ keyword.operator.comparison.xmin
-#                ^ punctuation.section.block.conditional.xmin
+#               ^ punctuation.section.block.conditional.xmin
     output(msg[0|1], 2); bump(t, 1)  # trailing comment
 #   ^^^^^^ support.function.builtin.xmin
 #             ^ punctuation.section.brackets.begin.xmin

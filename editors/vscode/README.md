@@ -12,20 +12,20 @@ The grammar uses the same scope names as the [Sublime Text package](../sublime-t
 
 ## Install
 
-Run these commands from the repository root. Each one links the extension into VS Code's extensions folder, so later changes in the repo take effect after a reload. The link name must be `michaelkamprath.extended-min-0.1.0` (`<publisher>.<name>-<version>` from `package.json`).
+Run these commands from the repository root. Each one links the extension into VS Code's extensions folder, so later changes in the repo take effect after a reload. The link name must be `michaelkamprath.extended-min-0.2.0` (`<publisher>.<name>-<version>` from `package.json`).
 
 macOS and Linux:
 
 ```bash
 ln -s "$PWD/editors/vscode/extended-min" \
-  "$HOME/.vscode/extensions/michaelkamprath.extended-min-0.1.0"
+  "$HOME/.vscode/extensions/michaelkamprath.extended-min-0.2.0"
 ```
 
 Windows (PowerShell; creating a symbolic link needs Developer Mode or an administrator shell):
 
 ```powershell
 New-Item -ItemType SymbolicLink `
-  -Path "$env:USERPROFILE\.vscode\extensions\michaelkamprath.extended-min-0.1.0" `
+  -Path "$env:USERPROFILE\.vscode\extensions\michaelkamprath.extended-min-0.2.0" `
   -Target "$PWD\editors\vscode\extended-min"
 ```
 
@@ -33,7 +33,9 @@ You can copy the `extended-min` folder to that path instead, but a copy does not
 
 Then restart VS Code, or run "Developer: Reload Window" from the Command Palette. `*.xmin` files open as Extended Min; the status bar shows the language. To inspect scopes, run "Developer: Inspect Editor Tokens and Scopes" on any token.
 
-To uninstall, delete the `michaelkamprath.extended-min-0.1.0` entry from the extensions folder and reload. Deleting the link leaves the repo files in place.
+To upgrade from an earlier version, delete the old `michaelkamprath.extended-min-<version>` entry from the extensions folder before linking the new one.
+
+To uninstall, delete the `michaelkamprath.extended-min-0.2.0` entry from the extensions folder and reload. Deleting the link leaves the repo files in place.
 
 ## Customizing colors
 

@@ -16,10 +16,12 @@ variables:
   ident: '[A-Za-z_][A-Za-z0-9_]*'
   type: '(?:char|int|long)'
   builtin: '(?:print|serial|output|append|pop|empty|len|sizeof)'
+  hexbyte: '(?:[0-9A-Fa-f]{2})'
 
 contexts:
   main:
     - include: comments
+    - include: asm-block
     - include: use-import
     - include: def
     - include: block-statements
@@ -46,6 +48,37 @@ contexts:
     - match: '^\s*(use)\b'
       captures:
         1: keyword.control.import.xmin
+
+  # 'asm' alone on a line at column 0, then Intel HEX records up to the EOF record
+  asm-block:
+    - match: '^(asm)(?=\s*(?:#|$))'
+      captures:
+        1: keyword.other.asm.xmin
+      push: asm-body
+
+  asm-body:
+    - meta_scope: meta.asm.xmin
+    # EOF record (type 01) ends the block
+    - match: '^\s*(:)({{hexbyte}})({{hexbyte}}{2})(01)((?:{{hexbyte}})*)({{hexbyte}})(?=\s*(?:#|$))'
+      captures:
+        1: punctuation.definition.asm-record.xmin
+        2: constant.numeric.asm.count.xmin
+        3: constant.numeric.asm.address.xmin
+        4: constant.numeric.asm.type.xmin
+        5: constant.numeric.asm.data.xmin
+        6: constant.numeric.asm.checksum.xmin
+      pop: true
+    - match: '^\s*(:)({{hexbyte}})({{hexbyte}}{2})(00)((?:{{hexbyte}})*)({{hexbyte}})(?=\s*(?:#|$))'
+      captures:
+        1: punctuation.definition.asm-record.xmin
+        2: constant.numeric.asm.count.xmin
+        3: constant.numeric.asm.address.xmin
+        4: constant.numeric.asm.type.xmin
+        5: constant.numeric.asm.data.xmin
+        6: constant.numeric.asm.checksum.xmin
+    - include: comments
+    - match: '[^\s#]+'
+      scope: invalid.illegal.asm-record.xmin
 
   # def name(type [&]param, ...):
   def:

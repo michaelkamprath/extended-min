@@ -4,7 +4,7 @@ Syntax highlighting, comment toggling, and auto-indent for Extended Min (`*.xmin
 
 The `ExtendedMin` package contains:
 
-- `ExtendedMin.sublime-syntax`: highlighting for keywords, types, casts, built-ins, `:=` constants, declarations, function definitions and parameters (including `&` by-reference), strings and escapes (`\n \r \t \e \0`), decimal and hex numbers, `$(...)` hex byte blobs, `@` address bindings, `[a|b]` slices, `_` concatenation, and `#` comments
+- `ExtendedMin.sublime-syntax`: highlighting for keywords, types, casts, built-ins, `:=` constants, declarations, function definitions and parameters (including `&` by-reference), strings and escapes (`\n \r \t \e \0`), decimal and hex numbers, `$(...)` hex byte blobs, `@` address bindings, `[a|b]` slices, `_` concatenation, `asm` blocks of Intel HEX records, and `#` comments
 - `Comments.tmPreferences`: `#` for Toggle Comment (Cmd+/)
 - `Indentation Rules.tmPreferences`: indent after `if` / `elif` / `else` / `while` / `def` lines
 - `ExtendedMin.sublime-settings`: spaces instead of tabs, indent width 2
@@ -54,6 +54,9 @@ Scope names follow Sublime's Python syntax where Extended Min has an equivalent,
 | unterminated string | `invalid.illegal.unclosed-string` |
 | `123` / `0x1F` / its `0x` | `constant.numeric.integer.decimal` / `constant.numeric.integer.hexadecimal` / `punctuation.definition.numeric.base` |
 | `use` | `keyword.control.import` |
+| `asm` / whole block | `keyword.other.asm` / `meta.asm` |
+| `asm` record `:` / count / address / type / data / checksum | `punctuation.definition.asm-record` / `constant.numeric.asm.count` / `.address` / `.type` / `.data` / `.checksum` |
+| malformed `asm` record | `invalid.illegal.asm-record` |
 | `if` / `elif` / `else` | `keyword.control.conditional.if` / `.elseif` / `.else` |
 | `while` | `keyword.control.loop.while` |
 | `break` / `return` / `call` | `keyword.control.flow.break` / `.return` / `.call` |

@@ -5,13 +5,28 @@ import json, re, sys
 ID = r'[A-Za-z_][A-Za-z0-9_]*'
 TY = r'(?:char|int|long)'
 BI = r'(?:print|serial|output|append|pop|empty|len|sizeof)'
+HB = r'(?:[0-9A-Fa-f]{2})'
+def hexrec(rtype):
+    return (r'^\s*(:)(' + HB + r')(' + HB + r'{2})(' + rtype + r')(' + HB + r'*)(' + HB + r')(?=\s*(?:#|$))')
 X = '.xmin'
 def s(name): return name + X
 def caps(*names): return {str(i+1): {'name': s(n)} for i, n in enumerate(names) if n}
 
+ASM_REC = caps('punctuation.definition.asm-record', 'constant.numeric.asm.count',
+               'constant.numeric.asm.address', 'constant.numeric.asm.type',
+               'constant.numeric.asm.data', 'constant.numeric.asm.checksum')
+
 repo = {
   'comments': {'match': r'(#).*$', 'name': s('comment.line.number-sign'),
                'captures': caps('punctuation.definition.comment')},
+  # 'asm' alone on a line at column 0, then Intel HEX records up to the EOF record (type 01)
+  'asm-block': {
+    'begin': r'^(asm)(?=\s*(?:#|$))', 'beginCaptures': caps('keyword.other.asm'),
+    'end': hexrec('01'), 'endCaptures': ASM_REC,
+    'name': s('meta.asm'),
+    'patterns': [{'match': hexrec('00'), 'captures': ASM_REC},
+                 {'include': '#comments'},
+                 {'match': r'[^\s#]+', 'name': s('invalid.illegal.asm-record')}]},
   'use-import': {'match': r'^\s*(use)\b', 'captures': caps('keyword.control.import')},
   'def': {
     'begin': r'\b(def)\s+(' + ID + r')\s*(\()',
@@ -106,7 +121,7 @@ g = {'$schema': 'https://raw.githubusercontent.com/martinring/tmlanguage/master/
      'comment': 'Generated to match editors/sublime-text/ExtendedMin/ExtendedMin.sublime-syntax. '
                 'Keywords mirror the interpreter tokenizer keyword table; scope names follow the Python grammar.',
      'patterns': [{'include': '#' + k} for k in
-       ('comments', 'use-import', 'def', 'block-statements', 'const-decl', 'declaration',
+       ('comments', 'asm-block', 'use-import', 'def', 'block-statements', 'const-decl', 'declaration',
         'initializer-separator', 'expressions')],
      'repository': repo}
 # sanity: every regex compiles and every include resolves
