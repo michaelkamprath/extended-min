@@ -1,5 +1,5 @@
 ; Machine code for tests/asmblock.xmin (original Minimal 64x4).
-; Build the test's asm block and the symbol declarations that follow it with:
+; Build the test's symbol declarations and the asm block after them with:
 ;   bespokeasm compile -c slu4-minimal-64x4.yaml -n -p -t xmin tests/asm/asmblock.min64x4
 ; This needs BespokeASM 0.9.0 or later. The Minimal 64x4 config's xmin format defines the user
 ; code areas XMIN_USER_CODE (0x0100..0x0FFF) and XMIN_USER_CODE_HI (0xED80..0xEFFF), so the

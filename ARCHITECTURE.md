@@ -137,7 +137,7 @@ Token forms:
 - At line start, `t_while` pushes `z_pc` and checks for `asm` (column 0, followed only by spaces or a comment) before the `use` check; both share the `t_pcback` back-up path.
 - Each following line must be one Intel HEX record. Fields are read two digits at a time by `AsmHexByte`, which uses the shared `HexNibble` digit converter (also used by `ParseHexLiteral`) and sums every byte into a checksum.
 - Data records (`00`) write each byte directly to its load address after a per-byte range check: only `0x0100..0x0fff` and `0xed80..0xefff` are accepted. The EOF record (`01`) ends the block and returns to `t_while`.
-- Any malformed record, bad checksum, unsupported record type, missing EOF record, or out-of-range byte raises `Invalid asm` (`error34`) through `SourceError`. Bytes of a record written before the failing byte stay written.
+- Any malformed record, bad checksum, unsupported record type, or missing EOF record raises `Invalid asm` (`error34`) through `SourceError`. A byte whose load address is outside the user code areas raises `Invalid asm addr` (`error35`). Bytes of a record written before the failing byte stay written.
 - Nothing is emitted into the token stream. Scratch state is transient math registers: `z_A` (load address), `z_C+0` (checksum), `z_C+1` (byte count), `z_C+2` (byte assembly), `z_C+3` (record type).
 - The runtime `Error` path re-runs the tokenizer, which rewrites the same bytes. That is harmless because the program is stopping.
 - Overlapping blocks are not detected; the later write wins.

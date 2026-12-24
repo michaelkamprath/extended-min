@@ -73,7 +73,7 @@ check(5, sysreg == 0x5a)
 int sum = 0
 int i = 0
 while i < 32:
-  sum += table[i]
+  sum = sum + table[i]
   i += 1
 check(6, (sum == 528) and (table[0] == 1) and (table[31] == 32))
 

@@ -3153,7 +3153,7 @@ ParseHexLiteral:
     INV z_pc
     CLQ z_C
 .loop:
-    LDT z_pc JPS HexNibble CPI 16 FCS .done
+    LDT z_pc JAS HexNibble CPI 16 FCS .done
     PHS
     LLQ z_C FCS .overflow_pop
     LLQ z_C FCS .overflow_pop
@@ -3668,6 +3668,8 @@ fac_blobrts:
 ; Entered from t_while with the line-start z_pc pushed. Data bytes are written straight to
 ; their load addresses, which must lie in a user code area (0x0100..0x0fff or 0xed80..0xefff).
 ; Nothing is emitted into the token stream. Returns to t_while after the EOF record.
+; A malformed record raises 'Invalid asm'; a load address outside the user code areas raises
+; 'Invalid asm addr'.
 ; uses: z_A load address, z_C+0 checksum, z_C+1 byte count, z_C+2 (AsmHexByte), z_C+3 record type
 t_asmkw:
     INV z_pc CIT 's',z_pc BNE t_pcback
@@ -3684,12 +3686,12 @@ t_asmline:
     JPS AsmHexByte STZ z_C+3 CPI 2 FCS t_asmerror                 ; record type: 0 = data, 1 = EOF
 t_asmdata:
     DEZ z_C+1 FCC t_asmsum                                        ; all data bytes written?
-    LDZ z_A+1 CPI 0x01 FCC t_asmerror                             ; 0x0000..0x00ff
+    LDZ z_A+1 CPI 0x01 FCC t_asmrange                             ; 0x0000..0x00ff
     CPI 0x10 FCC t_asmput                                         ; 0x0100..0x0fff
-    CPI 0xf0 FCS t_asmerror                                       ; 0xf000..0xffff
-    CPI 0xed FCC t_asmerror                                       ; 0x1000..0xecff
+    CPI 0xf0 FCS t_asmrange                                       ; 0xf000..0xffff
+    CPI 0xed FCC t_asmrange                                       ; 0x1000..0xecff
     FNE t_asmput                                                  ; 0xee00..0xefff
-    CIZ 0x80,z_A+0 FCC t_asmerror                                 ; 0xed00..0xed7f
+    CIZ 0x80,z_A+0 FCC t_asmrange                                 ; 0xed00..0xed7f
 t_asmput:
     JPS AsmHexByte STT z_A INV z_A
     FPA t_asmdata
@@ -3698,7 +3700,11 @@ t_asmsum:
     CIZ 0,z_C+3 BNE t_while                                       ; EOF record ends the block
     JPS Next CPI 10 FEQ t_asmline
 t_asmerror:
-    PHSPTR error34 JPA SourceError                                ; error invalid asm record
+    PHSPTR error34                                                ; error invalid asm record
+t_asmthrow:
+    JPA SourceError
+t_asmrange:
+    PHSPTR error35 FPA t_asmthrow                                 ; error load address outside the user code areas
 
 ; Reads two hex digits at z_pc as one byte into A and adds it to the asm record checksum z_C+0.
 ; modifies: z_pc, z_C+0, z_C+2
@@ -3707,7 +3713,7 @@ AsmHexByte:
     JPS .nibble ORZ z_C+2 STZ z_C+2
     AD.Z z_C+0 LDZ z_C+2 RTS
 .nibble:
-    LDT z_pc JPS HexNibble CPI 16 FCS t_asmerror                  ; not a hex digit
+    LDT z_pc JAS HexNibble CPI 16 FCS t_asmerror                  ; not a hex digit
     PHS INV z_pc PLS RTS
 
 ; Converts the ASCII char in A to its hex digit value 0..15 (0-9, a-f, A-F).
@@ -3748,6 +3754,7 @@ error31:  .cstr "Expect ("
 error32:  .cstr "Expect )"
 error33:  .cstr "Expect ="
 error34:  .cstr "Invalid asm"
+error35:  .cstr "Invalid asm addr"
 
 
 ; --------------------------------------------------------------------------------------
