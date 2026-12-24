@@ -141,7 +141,7 @@ Token forms:
 - Nothing is emitted into the token stream. Scratch state is transient math registers: `z_A` (load address), `z_C+0` (checksum), `z_C+1` (byte count), `z_C+2` (byte assembly), `z_C+3` (record type).
 - The runtime `Error` path re-runs the tokenizer, which rewrites the same bytes. That is harmless because the program is stopping.
 - Overlapping blocks are not detected; the later write wins.
-- The block parser (`t_asmkw`), `AsmHexByte` and `HexNibble` sit after the runtime code, just before the error strings, so adding them did not shift the hot code's fast-branch layout. Keep cold additions there for the same reason.
+- The block parser (`t_asmkw`), `AsmHexByte` and `HexNibble` sit after the runtime code, just before the error strings, which limits how far they shift the hot code's fast-branch layout. The small in-line change at `t_while` still moved the code after it, so some fast branches had to become long ones. Keep cold additions there for the same reason.
 
 Tokenizer constraints:
 - identifier length max is 13 characters

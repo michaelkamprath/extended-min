@@ -2,7 +2,7 @@
   "name": "extended-min",
   "displayName": "Extended Min",
   "description": "Syntax highlighting, comment toggling, indentation, and folding for Extended Min (*.xmin) on the Minimal 64x4.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "michaelkamprath",
   "license": "GPL-3.0",
   "repository": {

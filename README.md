@@ -20,6 +20,7 @@ The primary enhancements to Min in this extended version include:
 - Compact hex byte blobs for large `char` data tables.
 - Built-in query functions `len()` and `sizeof()` for inspecting variable element counts and buffer capacity.
 - Dynamic list operations `append()`, `pop()`, and `empty()` for using sized buffers as lists.
+- `asm` blocks that carry assembled machine code (Intel HEX records) inside a script, for use with `call`.
 
 
 ## Installing Extended Min
