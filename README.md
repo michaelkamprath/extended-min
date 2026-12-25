@@ -1,15 +1,6 @@
 # Extended Min
 Adds functionality to the original Min programming language for the [Minimal 64x4 Home Computer by Carsten Herting](https://github.com/slu4coder/Minimal-64x4-Home-Computer/tree/main). Based on Carsten's original work.
 
-Two target machines are supported from parallel sources:
-
-- `extended-min.min64x4` — the original Minimal 64x4
-- `extended-min.min64x4r` — the Minimal 64x4 Redux
-
-The two files are kept in sync; the only intended differences are the Redux instruction-set renames (the A-store family `STZ/STT/STB/STR/STS` is named `SDZ/SDT/SDB/SDR/SDS` on the Redux), a handful of branch-form differences required by each source's layout, and the ISA `#require` pragmas. Functional changes must be applied to both files.
-
-Both machines resolve fast-branch targets from the operand-fetch page. An opcode at `xxFF` therefore targets the next page; the assembler configurations must enforce this rule for both targets.
-
 The primary enhancements to Min in this extended version include:
 - Support for various hardware expansion cards made for the Minimal 64x4, notably the [multiplication accelerator](https://github.com/michaelkamprath/minimal-64x4-expansion-cards/tree/main/multiplier)
 - Additions of typed compile-time constants to avoid the use of magic numbers and repeated string literals.
@@ -40,6 +31,44 @@ bespokeasm compile -c /path/to/slu4-minimal-64x4-redux.yaml -n -p -t intel_hex e
 ```
 
 The resulting Intel Hex output is then transferred to the Minimal 64x4 via the UART connection using its `receive` command. Save the code with `save XXXX YYYY xmin`, using the actual start and stop addresses reported for that download. The start is typically hex 1000; the stop depends on the target and build options.
+
+## Multiplatform Support
+
+Two target machines are supported from parallel sources:
+
+- `extended-min.min64x4` — the original Minimal 64x4
+- `extended-min.min64x4r` — the Minimal 64x4 Redux
+
+The two files are kept in sync; the only intended differences are the Redux instruction-set renames (the A-store family `STZ/STT/STB/STR/STS` is named `SDZ/SDT/SDB/SDR/SDS` on the Redux), a handful of branch-form differences required by each source's layout, and the ISA `#require` pragmas. Functional changes must be applied to both files.
+
+Both machines resolve fast-branch targets from the operand-fetch page. An opcode at `xxFF` therefore targets the next page; the assembler configurations must enforce this rule for both targets.
+
+## Editor Support
+
+Syntax highlighting for `*.xmin` files is available for Sublime Text in [`editors/sublime-text/`](./editors/sublime-text/) and for Visual Studio Code in [`editors/vscode/`](./editors/vscode/). Both use the same scope names and include comment toggling and auto-indent.
+
+To install, run the matching command from the repository root. It links the editor package from the repo, so later updates take effect directly.
+
+Sublime Text (macOS; Linux uses `~/.config/sublime-text/Packages`):
+
+```bash
+ln -sfn "$PWD/editors/sublime-text/ExtendedMin" \
+  "$HOME/Library/Application Support/Sublime Text/Packages/ExtendedMin"
+```
+
+Visual Studio Code (macOS and Linux), then reload VS Code:
+
+```bash
+ln -sfn "$PWD/editors/vscode/extended-min" \
+  "$HOME/.vscode/extensions/michaelkamprath.extended-min-0.2.0"
+```
+
+Windows commands, uninstalling, and color customization are covered in [the Sublime Text README](./editors/sublime-text/README.md) and [the VS Code README](./editors/vscode/README.md).
+
+## File Extension Convention
+Any file ending in `*.min` should be runnable by both Carsten's original Min and this Extended Min, with one exception: if the Min code performs a type change operation (e.g., assign an `int` value to a `char` type), Extended Min will throw an error given its new guards against silent value truncation. If that value truncation is something you do want, introduce the explicit cast operation to the code, and make the file an `*.xmin` type as the original Min does not support type casting.
+
+Any file ending in `*.xmin` is intended to be run in Extended Min only.
 
 ## Skills
 
@@ -92,34 +121,6 @@ skills/optimize-size/scripts/collect_metrics.sh \
 The optimize-size skill depends only on the repo-local compile skill and the standard host tools listed above.
 
 Optimize the original and Redux sources separately, then compile all four target/build combinations. Runtime copy paths, stack conventions, and memory ownership are documented in [ARCHITECTURE.md](./ARCHITECTURE.md). See [tests/README.md](./tests/README.md) for hardware regression suites, including `m3scalar.xmin` for scalar reads and assignments.
-
-
-## Editor Support
-
-Syntax highlighting for `*.xmin` files is available for Sublime Text in [`editors/sublime-text/`](./editors/sublime-text/) and for Visual Studio Code in [`editors/vscode/`](./editors/vscode/). Both use the same scope names and include comment toggling and auto-indent.
-
-To install, run the matching command from the repository root. It links the editor package from the repo, so later updates take effect directly.
-
-Sublime Text (macOS; Linux uses `~/.config/sublime-text/Packages`):
-
-```bash
-ln -sfn "$PWD/editors/sublime-text/ExtendedMin" \
-  "$HOME/Library/Application Support/Sublime Text/Packages/ExtendedMin"
-```
-
-Visual Studio Code (macOS and Linux), then reload VS Code:
-
-```bash
-ln -sfn "$PWD/editors/vscode/extended-min" \
-  "$HOME/.vscode/extensions/michaelkamprath.extended-min-0.2.0"
-```
-
-Windows commands, uninstalling, and color customization are covered in [the Sublime Text README](./editors/sublime-text/README.md) and [the VS Code README](./editors/vscode/README.md).
-
-## File Extension Convention
-Any file ending in `*.min` should be runnable by both Carsten's original Min and this Extended Min, with one exception: if the Min code performs a type change operation (e.g., assign an `int` value to a `char` type), Extended Min will throw an error given its new guards against silent value truncation. If that value truncation is something you do want, introduce the explicit cast operation to the code, and make the file an `*.xmin` type as the original Min does not support type casting.
-
-Any file ending in `*.xmin` is intended to be run in Extended Min only.
 
 # Extended Min language documentation
 
